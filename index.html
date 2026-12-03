@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Doctor - Sistem Pakar</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">✚</span>
+            <span>PC<span class="blue">Doctor</span></span>
+        </div>
+
+        <nav>
+            <a href="#" class="nav-link active" id="homeLink"
+               onclick="showPage('home')">Beranda</a>
+
+            <a href="#" class="nav-link" id="consultLink"
+               onclick="startConsultation()">Konsultasi</a>
+
+            <a href="#about" class="nav-link"
+               onclick="showPage('home')">Tentang</a>
+        </nav>
+
+        <button class="nav-button" onclick="startConsultation()">
+            Mulai Diagnosis
+        </button>
+    </header>
+
+
+    <!-- HALAMAN BERANDA -->
+    <main id="homePage">
+
+        <section class="hero">
+            <div class="hero-content">
+
+                <div class="status-label">
+                    <span class="status-dot"></span>
+                    SMART COMPUTER DIAGNOSTIC SYSTEM
+                </div>
+
+                <h1>
+                    Kenali Masalah<br>
+                    Perangkatmu dengan<br>
+                    <span class="blue">PC Doctor.</span>
+                </h1>
+
+                <p>
+                    Sistem pakar yang membantu mengidentifikasi
+                    kemungkinan kerusakan komputer dan laptop
+                    berdasarkan gejala yang kamu alami.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="primary-button"
+                            onclick="startConsultation()">
+                        Mulai Konsultasi →
+                    </button>
+
+                    <button class="secondary-button"
+                            onclick="document.getElementById('about').scrollIntoView()">
+                        Pelajari Sistem
+                    </button>
+                </div>
+
+                <div class="hero-info">
+                    <div>
+                        <h3>15+</h3>
+                        <span>Gejala Sistem</span>
+                    </div>
+
+                    <div>
+                        <h3>8</h3>
+                        <span>Jenis Kerusakan</span>
+                    </div>
+
+                    <div>
+                        <h3>AI</h3>
+                        <span>Sistem Pakar</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <div class="computer-card">
+                    <div class="computer-top">
+                        <span class="circle red"></span>
+                        <span class="circle yellow"></span>
+                        <span class="circle green"></span>
+                        <span>PC Doctor System</span>
+                    </div>
+
+                    <div class="computer-screen">
+                        <div class="scan-icon">⌘</div>
+                        <h3>System Ready</h3>
+                        <p>Computer diagnostic system</p>
+
+                        <div class="scan-line">
+                            <span></span>
+                        </div>
+
+                        <div class="screen-status">
+                            <span>System Status</span>
+                            <span class="blue">Online</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="floating-card">
+                    <span class="floating-icon">✓</span>
+                    <div>
+                        <strong>Smart Diagnosis</strong>
+                        <p>Berbasis sistem pakar</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TENTANG APLIKASI -->
+        <section class="about-section" id="about">
+
+            <div class="section-heading">
+                <span class="section-label">TENTANG APLIKASI</span>
+                <h2>Bagaimana PC Doctor Bekerja?</h2>
+                <p>
+                    PC Doctor membantu pengguna mengenali
+                    kemungkinan gangguan perangkat melalui
+                    proses konsultasi sederhana.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">01</div>
+                    <h3>Pilih Gejala</h3>
+                    <p>
+                        Jawab pertanyaan berdasarkan kondisi
+                        komputer atau laptop yang kamu alami.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">02</div>
+                    <h3>Analisis Sistem</h3>
+                    <p>
+                        Sistem mencocokkan fakta dengan
+                        aturan dalam basis pengetahuan.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">03</div>
+                    <h3>Hasil Diagnosis</h3>
+                    <p>
+                        Dapatkan kemungkinan kerusakan,
+                        tingkat keyakinan, dan rekomendasi.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- HALAMAN KONSULTASI -->
+    <main id="consultPage" class="consult-page hidden">
+
+        <section class="consult-container">
+
+            <div class="consult-heading">
+                <span class="section-label">PC DOCTOR CONSULTATION</span>
+                <h1>Konsultasi Perangkat</h1>
+                <p>
+                    Jawab pertanyaan berikut sesuai kondisi
+                    komputer atau laptop kamu.
+                </p>
+            </div>
+
+            <div class="consult-card">
+
+                <div class="question-header">
+                    <span id="questionNumber">PERTANYAAN 1 DARI 15</span>
+                    <span id="progressText">7%</span>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <div class="question-content">
+
+                    <div class="question-icon">?</div>
+
+                    <h2 id="questionText">
+                        Apakah komputer atau laptop
+                        tidak bisa menyala?
+                    </h2>
+
+                    <p id="questionDescription">
+                        Perhatikan kondisi perangkat ketika
+                        tombol power ditekan.
+                    </p>
+
+                    <div class="answer-options">
+
+                        <button class="answer-button"
+                                id="yesButton"
+                                onclick="answerQuestion('Ya')">
+                            <span class="answer-check">✓</span>
+                            <span>
+                                <strong>Ya</strong>
+                                <small>Gejala tersebut terjadi</small>
+                            </span>
+                        </button>
+
+                        <button class="answer-button"
+                                id="noButton"
+                                onclick="answerQuestion('Tidak')">
+                            <span class="answer-check">✕</span>
+                            <span>
+                                <strong>Tidak</strong>
+                                <small>Gejala tersebut tidak terjadi</small>
+                            </span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="consult-footer">
+
+                    <button class="back-button"
+                            onclick="previousQuestion()"
+                            id="backButton">
+                        ← Kembali
+                    </button>
+
+                    <span id="answeredText">0 / 15 dijawab</span>
+
+                    <button class="next-button"
+                            onclick="nextQuestion()"
+                            id="nextButton"
+                            disabled>
+                        Selanjutnya →
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button class="cancel-button"
+                    onclick="showPage('home')">
+                Batalkan Konsultasi
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- HALAMAN HASIL DIAGNOSIS -->
+    <main id="resultPage" class="result-page hidden">
+
+        <section class="result-container">
+
+            <div class="result-heading">
+                <span class="section-label">DIAGNOSTIC RESULT</span>
+                <h1>Hasil Analisis Perangkat</h1>
+                <p>Berikut hasil pencocokan gejala menggunakan metode Forward Chaining dan Certainty Factor.</p>
+            </div>
+
+            <div class="result-card">
+
+                <div class="result-status">
+                    <span class="status-dot"></span>
+                    PROSES ANALISIS SELESAI
+                </div>
+
+                <h2>Kemungkinan Kerusakan</h2>
+
+                <div id="diagnosisList"></div>
+
+            </div>
+
+            <div class="result-card">
+
+                <h2>Gejala yang Dipilih</h2>
+
+                <div id="selectedSymptoms"></div>
+
+            </div>
+
+            <div class="result-card">
+
+                <h2>Aturan yang Aktif</h2>
+
+                <p class="result-description">
+                    Berikut aturan yang berhasil dicocokkan dengan gejala pengguna.
+                </p>
+
+                <div id="activeRules"></div>
+
+            </div>
+
+            <div class="result-card">
+
+                <h2>Langkah Inferensi</h2>
+
+                <p class="result-description">
+                    Forward Chaining memeriksa seluruh aturan satu per satu.
+                    Aturan aktif jika semua gejalanya dipilih, lalu nilai CF
+                    aturan yang menuju kerusakan sama digabung dengan rumus
+                    CF<sub>baru</sub> = CF<sub>lama</sub> + CF<sub>aturan</sub> × (1 − CF<sub>lama</sub>).
+                </p>
+
+                <div id="inferenceSteps"></div>
+
+            </div>
+
+            <div class="result-actions">
+
+                <button class="primary-button" onclick="startConsultation()">
+                    Konsultasi Ulang
+                </button>
+
+                <button class="secondary-button" onclick="showPage('home')">
+                    Kembali ke Beranda
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">
+            PC<span class="blue">Doctor</span>
+        </div>
+
+        <p>
+            Sistem Pakar Diagnosis Kerusakan Komputer dan Laptop
+        </p>
+
+        <span>© 2026 PC Doctor — Prototipe akademik, hasil diagnosis bersifat dugaan awal.</span>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="forward-chaining.js"></script>
+    <script src="certainty-factor.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
